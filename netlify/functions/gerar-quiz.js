@@ -1,12 +1,5 @@
 "use strict";
 
-// Netlify Function: gera um quiz com o Gemini no formato exato do Editor de Quiz.
-// Entrada (POST, JSON): { tema, quantidade, tiposPermitidos }
-//   tiposPermitidos: lista com "escolha" | "selecao" | "texto"
-// Saída (200): { titulo, perguntas: [ { q, o, a } ] }
-//   q = enunciado, o = alternativas (1 item = resposta digitada), a = índices corretos
-// Erro: { erro: "mensagem em português" }
-
 const MODELO = "gemini-3.5-flash-lite";
 const URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/" + MODELO + ":generateContent";
 
@@ -16,7 +9,7 @@ const MAX_TEMA = 80;
 const LIM_TITULO = 60;
 const LIM_PERGUNTA = 160;
 const LIM_ALTERNATIVA = 80;
-const ORCAMENTO_MS = 8500; // o Netlify corta funções síncronas em ~10 s
+const ORCAMENTO_MS = 8500;
 const MIN_PARA_NOVA_TENTATIVA_MS = 3500;
 
 class ErroApi extends Error {
@@ -163,7 +156,7 @@ async function chamarGemini(chave, entrada, restanteMs) {
   }
 
   let dados = null;
-  try { dados = await resp.json(); } catch (e) { /* corpo vazio ou inválido */ }
+  try { dados = await resp.json(); } catch (e) {}
 
   if (!resp.ok) {
     const detalhe = dados && dados.error && dados.error.message;
@@ -204,7 +197,6 @@ function embaralhar(o, a) {
   };
 }
 
-// Converte uma pergunta do Gemini para o formato do editor; devolve null se não servir.
 function validarPergunta(p, tipos) {
   if (!p || typeof p.q !== "string" || !Array.isArray(p.o) || !Array.isArray(p.a)) return null;
   const q = limparTexto(p.q);
