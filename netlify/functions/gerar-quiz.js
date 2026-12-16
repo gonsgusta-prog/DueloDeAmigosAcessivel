@@ -7,7 +7,7 @@
 //   q = enunciado, o = alternativas (1 item = resposta digitada), a = índices corretos
 // Erro: { erro: "mensagem em português" }
 
-const MODELO = "gemini-2.5-flash-lite";
+const MODELO = "gemini-3.5-flash-lite";
 const URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/" + MODELO + ":generateContent";
 
 const TIPOS = ["escolha", "selecao", "texto"];
