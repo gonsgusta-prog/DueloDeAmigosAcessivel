@@ -4,7 +4,7 @@ const MODELO = "gemini-3.5-flash-lite";
 const URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/" + MODELO + ":generateContent";
 
 const TIPOS = ["escolha", "selecao", "texto"];
-const MAX_PERGUNTAS = 15;
+const MAX_PERGUNTAS = 20;
 const MAX_TEMA = 80;
 const LIM_TITULO = 60;
 const LIM_PERGUNTA = 160;
