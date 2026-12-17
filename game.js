@@ -372,10 +372,10 @@ function del(p){return api(p,{method:"DELETE"})}
 function bump(){return api(room,{method:"PATCH",body:JSON.stringify({fields:{v:{stringValue:newId()}}})},"?updateMask.fieldPaths=v&currentDocument.exists=true")}
 function twice(b,text){
   if(b.dataset.sure)return true;
-  var label=b.textContent;b.dataset.sure=1;b.textContent=text;say(text,"warn");
+  var label=b.textContent,aria=b.getAttribute("aria-label");b.dataset.sure=1;b.textContent=text;if(aria)b.setAttribute("aria-label",text);say(text,"warn");
   document.addEventListener("click",function reset(e){
     if(b.contains(e.target)||e.target===$("msg"))return;
-    delete b.dataset.sure;b.textContent=label;document.removeEventListener("click",reset,true);
+    delete b.dataset.sure;b.textContent=label;if(aria)b.setAttribute("aria-label",aria);document.removeEventListener("click",reset,true);
   },true);
   return false;
 }
@@ -407,14 +407,19 @@ function total(q){return results.filter(function(r){return r.quiz===q.id}).lengt
 var MAX_LOBBY=2;
 function sortedQuizzes(){return quizzes.slice().sort(function(a,b){return total(b)-total(a)})}
 function isLocked(q){return q.k===me.key&&q.ai==="blind"&&!results.some(function(r){return r.quiz===q.id&&r.k===me.key})}
-function aiTag(q){return q.ai?'<p><span class="tag">'+(q.ai==="blind"?"Gerado por IA às cegas":"Gerado por IA")+"</span></p>":""}
+function aiTag(q){return q.ai?'<span class="tag">'+(q.ai==="blind"?"Gerado por IA às cegas":"Gerado por IA")+"</span>":""}
+var STATUS_TAGS={pending:"Pendente",done:'<span aria-hidden="true">✓ </span>Respondido',mine:"Seu quiz"};
+function cardButton(action,id,text,name,primary){return'<button type="button"'+(primary?' class="primary"':"")+" data-"+action+'="'+id+'" aria-label="'+text+" "+name+'">'+text+"</button>"}
 function quizCard(q,people){
-  var t=esc(q.title),done=results.filter(function(r){return r.quiz===q.id&&r.k===me.key})[0],locked=isLocked(q),h='<div class="card"><h3>'+t+"</h3>"+aiTag(q)+"<p>Feito por "+(q.k===me.key?"você":esc(q.name))+".</p><p>"+who(q,people)+"</p>";
-  if(q.k!==me.key&&me.key===host)h+='<button type="button" data-del="'+q.id+'">Apagar '+t+"</button>";
-  if(locked)h+='<p>Responda para liberar a edição.</p><button type="button" class="primary" data-play="'+q.id+'">Responder '+t+'</button><button type="button" disabled>Editar '+t+' (bloqueado)</button><button type="button" data-del="'+q.id+'">Apagar '+t+"</button>";
-  else if(q.k===me.key)h+='<button type="button" data-edit="'+q.id+'">Editar '+t+'</button><button type="button" data-del="'+q.id+'">Apagar '+t+"</button>";
-  else h+=done?"<p>Você já respondeu: "+esc(done.s)+" de "+esc(done.t)+".</p>":'<button type="button" class="primary" data-play="'+q.id+'">Responder '+t+"</button>";
-  return h+'<button type="button" data-link="'+q.id+'">Copiar e compartilhar link do quiz '+t+"</button></div>"
+  var t=esc(q.title),mine=q.k===me.key,done=results.filter(function(r){return r.quiz===q.id&&r.k===me.key})[0],locked=isLocked(q),
+    status=locked?"pending":mine?"mine":done?"done":"pending",note="",lead="",acts="";
+  if(!mine&&me.key===host)acts+=cardButton("del",q.id,"Apagar",t);
+  if(locked){note="<p>Responda para liberar a edição.</p>";lead=cardButton("play",q.id,"Responder",t,true);acts+='<button type="button" disabled aria-label="Editar '+t+' (bloqueado)">Editar (bloqueado)</button>'+cardButton("del",q.id,"Apagar",t)}
+  else if(mine)acts+=cardButton("edit",q.id,"Editar",t)+cardButton("del",q.id,"Apagar",t);
+  else if(done)note="<p>Você já respondeu: "+esc(done.s)+" de "+esc(done.t)+".</p>";
+  else lead=cardButton("play",q.id,"Responder",t,true);
+  acts+=cardButton("link",q.id,"Compartilhar",t);
+  return'<div class="card card-'+status+'"><h3>'+t+'</h3><div class="card-tags"><span class="tag tag-'+status+'">'+STATUS_TAGS[status]+"</span>"+aiTag(q)+"</div><p>Feito por "+(mine?"você":esc(q.name))+".</p><p>"+who(q,people)+"</p>"+note+'<div class="card-footer">'+lead+'<div class="card-actions">'+acts+"</div></div></div>"
 }
 function quizClick(e,refresh,fromGrid){
   var b=e.target.closest("button");if(!b||busy)return;
