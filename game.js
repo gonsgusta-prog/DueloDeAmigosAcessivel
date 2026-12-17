@@ -88,7 +88,8 @@ var KEY="AIzaSyCIglkjTfUchzVlwkckQ7vyPsRXwxJ1KTo",
     DOC_ROOT="https://firestore.googleapis.com/v1/projects/friend-duel/databases/(default)/documents/",
     BASE=DOC_ROOT+"salas/",
     USERS=DOC_ROOT+"usuarios/",
-    MIN=1;
+    MIN=1,
+    MAX_AI_QUESTIONS=20;
 firebase.initializeApp({apiKey:KEY,authDomain:"friend-duel.firebaseapp.com",projectId:"friend-duel"});
 var IDEAS=["Qual dessas comidas eu jamais comeria?","O que eu faria primeiro se ganhasse na loteria?","Qual matéria ou assunto eu menos suporto?","Qual foi o maior mico que eu já paguei?","Qual superpoder eu escolheria ter?","O que me tira do sério em 5 segundos?","Qual filme ou série eu já assisti várias vezes?","Qual mania estranha eu tenho?","Para onde eu viajaria se pudesse ir amanhã?","Qual é o meu maior medo?","O que eu levaria para uma ilha deserta?","Qual música eu canto mesmo sem saber a letra?","Qual comida eu comeria todos os dias?","O que eu queria ser quando era criança?","Qual desculpa eu mais uso para não sair de casa?","O que eu faço quando ninguém está olhando?","Qual animal eu teria como bicho de estimação?","Qual tarefa de casa eu mais detesto?","Qual seria o meu último pedido de lanche?","Em um apocalipse zumbi, qual seria o meu papel?"],lastIdea=-1;
 var $=function(i){return document.getElementById(i)};
@@ -318,7 +319,7 @@ function home(){scr="home";live=false;names=null;
 var HELP={
   home:{title:'Ajuda: tela inicial',body:function(){return'<h2>O que é o jogo</h2><p>Um quiz entre amigos. Você cria perguntas e seus amigos respondem. Depois o placar mostra os acertos.</p><h2>Login com Google</h2><p>Você entra com sua conta Google. Não pedimos senha nem criamos conta separada. O e-mail só identifica sua conta; seu nome, suas salas e seus quizzes ficam vinculados a ela.</p><h2>Por que pedir o nome</h2><p>O nome é o apelido que aparece na sala e nos quizzes. Sugerimos o primeiro nome da sua conta Google, mas você pode editar antes de entrar ou criar uma sala.</p><h2>Criar sala ou entrar por convite</h2><p>Criar sala nova começa um grupo seu. Para entrar no grupo de um amigo, abra o link que ele mandar, escreva seu apelido e toque em Entrar na sala.</p><h2>Alterar nome</h2><p>Seu nome fica salvo na sua conta. Para mudar, toque em Alterar nome. Seus quizzes e pontos continuam.</p><h2>Suas salas</h2><p>São as salas em que você participa. Elas ficam vinculadas à sua conta Google para você voltar quando quiser.</p><h2>Sair da conta</h2><p>Você sai da sua conta Google neste celular. Ao entrar de novo com a mesma conta, seu nome, suas salas, seus quizzes e pontos voltam automaticamente.</p>'}},
   lobby:{title:'Ajuda: sala',body:function(){return'<h2>Responder e criar quiz</h2><p>Toque em Responder para jogar o quiz de um amigo. Cada quiz só pode ser respondido uma vez. Toque em Criar um quiz para fazer o seu. O mínimo é de '+perguntas(MIN)+'.</p><h2>Muitos quizzes</h2><p>A sala mostra os 2 quizzes com mais respostas. Se houver mais, toque em Ver mais quizzes para ver os demais em uma tela de grade.</p><h2>Placar de acertos</h2><p>Cada resposta certa vale 1 ponto. O placar mostra quantas cada pessoa acertou, do total que respondeu.</p><h2>O card de cada quiz</h2><p>Mostra o nome do quiz, quem fez e quem já respondeu (até 3 nomes). Se você já respondeu, mostra seus acertos. Também tem o botão para compartilhar o link do quiz.</p><h2>Voltar ao início</h2><p>Você sai desta tela, mas continua na sala.</p><h2>Sair da sala de vez</h2><p>Apaga seu nome, seus quizzes e suas respostas nesta sala. Antes de apagar, o jogo pede uma confirmação.</p><h2>O que o dono pode fazer</h2><p>Quem criou a sala pode apagar quizzes e remover jogadores. Remover apaga os quizzes e as respostas da pessoa, e ela não entra de novo pelo mesmo celular.</p><h2>Sua conta Google</h2><p>Você está conectado com sua conta Google. O nome e os quizzes ficam vinculados a ela, então ao entrar de novo em outro aparelho seus dados continuam disponíveis.</p>'}},
-  editor:{title:'Ajuda: criar quiz',body:function(){return'<h2>Nome do quiz</h2><p>É obrigatório para publicar. É por ele que os amigos reconhecem o quiz.</p><h2>Pergunta</h2><p>Escreva o que o amigo vai responder. Se faltar inspiração, toque em Me dê uma ideia de pergunta.</p><h2>Com alternativas</h2><p>Escreva de 2 a 4 respostas e marque a certa. Quem joga escolhe tocando nos botões.</p><h2>Mais de uma certa</h2><p>Você pode marcar várias. Quem joga precisa marcar todas as certas, e só elas.</p><h2>Resposta escrita</h2><p>Quem joga digita a resposta. Maiúsculas, acentos e espaços no começo ou no fim não importam. O resto precisa ser igual.</p><h2>Respostas com número</h2><p>Escreva só o número (ex.: 24). Quem responder verá o teclado de números. Vírgula e ponto valem igual, e zeros à esquerda não contam.</p><h2>Gerar perguntas com IA</h2><p>Toque em Gerar perguntas com IA, escreva o tema, escolha quantas perguntas e quais tipos. O título e as perguntas que estavam no editor são substituídos. A IA pode errar, então revise tudo. Você pode editar, apagar ou acrescentar perguntas antes de publicar.</p><h2>Guardar e publicar</h2><p>Guardar e ir para a próxima salva a pergunta. Quando terminar, toque em Publicar quiz ou Salvar mudanças.</p><h2>Rascunho</h2><p>O que você digita fica salvo neste celular. Os amigos só veem depois de publicar ou salvar. Ao editar, Descartar mudanças volta ao quiz publicado.</p>'}}
+  editor:{title:'Ajuda: criar quiz',body:function(){return'<h2>Nome do quiz</h2><p>É obrigatório para publicar. É por ele que os amigos reconhecem o quiz.</p><h2>Pergunta</h2><p>Escreva o que o amigo vai responder. Se faltar inspiração, toque em Me dê uma ideia de pergunta.</p><h2>Com alternativas</h2><p>Escreva de 2 a 4 respostas e marque a certa. Quem joga escolhe tocando nos botões.</p><h2>Mais de uma certa</h2><p>Você pode marcar várias. Quem joga precisa marcar todas as certas, e só elas.</p><h2>Resposta escrita</h2><p>Quem joga digita a resposta. Maiúsculas, acentos e espaços no começo ou no fim não importam. O resto precisa ser igual.</p><h2>Respostas com número</h2><p>Escreva só o número (ex.: 24). Quem responder verá o teclado de números. Vírgula e ponto valem igual, e zeros à esquerda não contam.</p><h2>Gerar perguntas com IA</h2><p>Toque em Gerar perguntas com IA, escreva o tema, escolha quantas perguntas e quais tipos. O título e as perguntas que estavam no editor são substituídos. Em Gerar com revisão, a IA pode errar, então revise tudo antes de publicar. Em Gerar às cegas, o quiz é publicado direto e você só pode editar depois de responder. Apagar é sempre possível. Os quizzes feitos com IA mostram um rótulo.</p><h2>Guardar e publicar</h2><p>Guardar e ir para a próxima salva a pergunta. Quando terminar, toque em Publicar quiz ou Salvar mudanças.</p><h2>Rascunho</h2><p>O que você digita fica salvo neste celular. Os amigos só veem depois de publicar ou salvar. Ao editar, Descartar mudanças volta ao quiz publicado.</p>'}}
 };
 function help(topic,returnFn){
   helpFrom=scr;helpBack=returnFn;history.pushState({s:"help"},"");scr="help";
@@ -360,7 +361,7 @@ function openLinked(quizId,note){
   return load().then(function(){
     var q=quizzes.filter(function(x){return x.id===quizId})[0],msg;
     if(!q)msg="Esse quiz não está mais disponível, mas você pode jogar os outros da sala.";
-    else if(q.k===me.key)msg="Este quiz é seu! Compartilhe o link com os amigos.";
+    else if(q.k===me.key&&!isLocked(q))msg="Este quiz é seu! Compartilhe o link com os amigos.";
     else if(results.some(function(r){return r.quiz===q.id&&r.k===me.key}))msg="Você já respondeu a este quiz! Veja o placar abaixo.";
     else{startAnswer(q);if(note)say(note);return}
     return lobby().then(function(){say(note?note+" "+msg:msg,q?"":"warn")});
@@ -405,10 +406,13 @@ function who(q,people){
 function total(q){return results.filter(function(r){return r.quiz===q.id}).length}
 var MAX_LOBBY=2;
 function sortedQuizzes(){return quizzes.slice().sort(function(a,b){return total(b)-total(a)})}
+function isLocked(q){return q.k===me.key&&q.ai==="blind"&&!results.some(function(r){return r.quiz===q.id&&r.k===me.key})}
+function aiTag(q){return q.ai?'<p><span class="tag">'+(q.ai==="blind"?"Gerado por IA às cegas":"Gerado por IA")+"</span></p>":""}
 function quizCard(q,people){
-  var t=esc(q.title),done=results.filter(function(r){return r.quiz===q.id&&r.k===me.key})[0],h='<div class="card"><h3>'+t+"</h3><p>Feito por "+(q.k===me.key?"você":esc(q.name))+".</p><p>"+who(q,people)+"</p>";
+  var t=esc(q.title),done=results.filter(function(r){return r.quiz===q.id&&r.k===me.key})[0],locked=isLocked(q),h='<div class="card"><h3>'+t+"</h3>"+aiTag(q)+"<p>Feito por "+(q.k===me.key?"você":esc(q.name))+".</p><p>"+who(q,people)+"</p>";
   if(q.k!==me.key&&me.key===host)h+='<button type="button" data-del="'+q.id+'">Apagar '+t+"</button>";
-  if(q.k===me.key)h+='<button type="button" data-edit="'+q.id+'">Editar '+t+'</button><button type="button" data-del="'+q.id+'">Apagar '+t+"</button>";
+  if(locked)h+='<p>Responda para liberar a edição.</p><button type="button" class="primary" data-play="'+q.id+'">Responder '+t+'</button><button type="button" disabled>Editar '+t+' (bloqueado)</button><button type="button" data-del="'+q.id+'">Apagar '+t+"</button>";
+  else if(q.k===me.key)h+='<button type="button" data-edit="'+q.id+'">Editar '+t+'</button><button type="button" data-del="'+q.id+'">Apagar '+t+"</button>";
   else h+=done?"<p>Você já respondeu: "+esc(done.s)+" de "+esc(done.t)+".</p>":'<button type="button" class="primary" data-play="'+q.id+'">Responder '+t+"</button>";
   return h+'<button type="button" data-link="'+q.id+'">Copiar e compartilhar link do quiz '+t+"</button></div>"
 }
@@ -508,13 +512,13 @@ setInterval(function(){
     return load().then(function(people){if(!live)return;if(!people.some(function(p){return p.id===me.key&&p.uid===auth.uid})){forget(room,me.key);toHome(function(){say("Você não está mais nesta sala.","warn","roomLost")});return}var news=paint(people);if(news)say(news)});
   }).catch(function(){});
 },6000);
-var AI_TIPOS=[{id:"escolha",label:"Múltipla escolha (apenas uma resposta correta)"},{id:"selecao",label:"Múltipla seleção (mais de uma resposta correta)"},{id:"texto",label:"Resposta digitada (texto ou número livre)"}];
+var AI_TYPES=[{id:"choice",label:"Múltipla escolha (apenas uma resposta correta)"},{id:"selection",label:"Múltipla seleção (mais de uma resposta correta)"},{id:"text",label:"Resposta digitada (texto ou número livre)"}];
 function aiClean(x){
-  if(!x||typeof x.titulo!=="string"||!Array.isArray(x.perguntas)||!x.perguntas.length)return null;
-  var title=x.titulo.trim().slice(0,60),out=[];
+  if(!x||typeof x.title!=="string"||!Array.isArray(x.questions)||!x.questions.length)return null;
+  var title=x.title.trim().slice(0,60),out=[];
   if(!title)return null;
-  for(var k=0;k<x.perguntas.length;k++){
-    var p=x.perguntas[k];
+  for(var k=0;k<x.questions.length;k++){
+    var p=x.questions[k];
     if(!p||typeof p.q!=="string"||!Array.isArray(p.o)||!Array.isArray(p.a))return null;
     var q=p.q.trim().slice(0,160),o=p.o.map(function(v){return String(v).trim().slice(0,80)}),a=p.a;
     if(!q||o.length<1||o.length>4||o.some(function(v){return!v}))return null;
@@ -559,7 +563,7 @@ function editor(quiz){
     [0,1,2,3].forEach(function(n){on("c"+n,function(){var p=right.indexOf(n);if(p<0)right.push(n);else right.splice(p,1);play(p<0?"check":"uncheck");mark();hold();say($("c"+n).textContent)},"none")});
     on("add",function(){if(take()){i++;draw();say("Pergunta guardada.","good","save")}},"none");
     if($("prev"))on("prev",function(){if($("q").value.trim()&&!take())return;play("prev");i--;draw()},"none");
-    if($("drop"))on("drop",function(){if(twice($("drop"),"Toque de novo para apagar a pergunta")){play("remove");d.q.splice(i,1);delete d.wip;keep();draw()}},"none");
+    if($("drop"))on("drop",function(){if(twice($("drop"),"Toque de novo para apagar a pergunta")){play("remove");d.q.splice(i,1);delete d.wip;if(!d.q.length)delete d.ai;keep();draw()}},"none");
     on("how",function(){hold();help("editor",function(){editor(quiz)})},"openHelp");
     on("cancel",goBack,"none");
     on("publish",function(){
@@ -567,7 +571,7 @@ function editor(quiz){
       if(d.q.length<MIN)return say("Faça pelo menos "+perguntas(MIN)+". Você tem "+d.q.length+".","warn");
       if(!d.title.trim())return invalid("title","Dê um nome ao quiz.");
       if(JSON.stringify(d.q).length>100000)return say("Quiz grande demais. Apague algumas perguntas.","warn");
-      run(write(room+"/quizzes/"+(quiz?quiz.id:newId()),{k:me.key,name:me.name,title:d.title.trim(),q:JSON.stringify(d.q)},!quiz).then(function(){store.set(slot,null);return bump()}).then(function(){
+      run(write(room+"/quizzes/"+(quiz?quiz.id:newId()),{k:me.key,name:me.name,title:d.title.trim(),q:JSON.stringify(d.q),ai:d.ai||(quiz&&quiz.ai)||""},!quiz).then(function(){store.set(slot,null);return bump()}).then(function(){
         return popTo(function(){return lobby().then(function(){play("publish")})},"lobby")}));
     },"none");
   }
@@ -594,43 +598,49 @@ function editor(quiz){
     helpBack=function(){active=false;clearTimeout(timer);if(ctl)ctl.abort();editor(quiz)};
     history.pushState({s:"help"},"");scr="help";
     show("Gerar perguntas com IA",
-      "<p>Escolha o assunto e a IA monta o quiz. Você revisa tudo no editor antes de publicar.</p>"+
-      (had?"<p><strong>Atenção:</strong> o título e as perguntas que estão no editor serão substituídos.</p>":"")+
-      '<p id="ai-tema-h">Exemplos: Guerra Fria, Filmes dos anos 2000.</p><label for="aiTema">Tema do quiz</label><input id="aiTema" maxlength="80" autocomplete="off" aria-describedby="ai-tema-h">'+
-      '<label for="aiQtd">Quantidade de perguntas (de 1 a 15)</label><input id="aiQtd" type="number" inputmode="numeric" min="1" max="15" value="5">'+
-      '<fieldset><legend>Tipos de pergunta permitidos</legend><p id="ai-tipos-h">Marque pelo menos um.</p>'+
-      AI_TIPOS.map(function(t,k){return'<label class="check" for="ty'+k+'"><input type="checkbox" id="ty'+k+'" checked>'+t.label+"</label>"}).join("")+"</fieldset>"+
-      '<button type="button" class="primary" id="aiGo">Gerar</button><button type="button" id="aiBack">Voltar ao editor</button>');
+      "<p>Escolha o assunto e a IA monta o quiz.</p><p><strong>Com revisão:</strong> você vê e ajusta perguntas e respostas antes de publicar.</p>"+(quiz?"":"<p><strong>Às cegas:</strong> o quiz é publicado direto, sem você ver nada. A edição só libera depois que você responder.</p>")+
+      (had?"<p><strong>Atenção:</strong> o título e as perguntas que estão no editor serão substituídos se você gerar com revisão.</p>":"")+
+      '<p id="ai-topic-h">Exemplos: Guerra Fria, Filmes dos anos 2000.</p><label for="aiTopic">Tema do quiz</label><input id="aiTopic" maxlength="80" autocomplete="off" aria-describedby="ai-topic-h">'+
+      '<label for="aiCount">Quantidade de perguntas (de 1 a '+MAX_AI_QUESTIONS+')</label><input id="aiCount" type="number" inputmode="numeric" min="1" max="'+MAX_AI_QUESTIONS+'" value="5">'+
+      '<fieldset><legend>Tipos de pergunta permitidos</legend><p id="ai-types-h">Marque pelo menos um.</p>'+
+      AI_TYPES.map(function(t,k){return'<label class="check" for="ty'+k+'"><input type="checkbox" id="ty'+k+'" checked>'+t.label+"</label>"}).join("")+"</fieldset>"+
+      '<button type="button" class="primary" id="aiGo">Gerar com revisão</button>'+(quiz?"":'<button type="button" id="aiBlind">Gerar às cegas</button>')+'<button type="button" id="aiBack">Voltar ao editor</button>');
     on("aiBack",goBack,"none");
-    on("aiGo",function(){
-      var tema=$("aiTema").value.trim().replace(/\s+/g," "),raw=$("aiQtd").value.trim(),n=+raw,
-        tipos=AI_TIPOS.filter(function(t,k){return $("ty"+k).checked}).map(function(t){return t.id}),b=$("aiGo");
-      if(!tema)return invalid("aiTema","Escreva o tema do quiz.");
-      if(!/^\d+$/.test(raw)||n<1||n>15)return invalid("aiQtd","Escolha de 1 a 15 perguntas.");
-      if(!tipos.length)return invalid("ty0","Marque pelo menos um tipo de pergunta.");
-      if(had&&!sure){sure=true;b.textContent="Toque de novo para substituir o quiz atual";return say("Isso apaga o título e as perguntas do editor. Toque em Gerar de novo para confirmar.","warn")}
-      function restore(){var g=$("aiGo");if(!g)return;g.disabled=false;g.removeAttribute("aria-busy");g.textContent=sure?"Toque de novo para substituir o quiz atual":"Gerar";g.focus()}
-      b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="Gerando perguntas…";
+    function generate(blind){
+      var topic=$("aiTopic").value.trim().replace(/\s+/g," "),raw=$("aiCount").value.trim(),n=+raw,
+        types=AI_TYPES.filter(function(t,k){return $("ty"+k).checked}).map(function(t){return t.id}),b=$(blind?"aiBlind":"aiGo");
+      if(!topic)return invalid("aiTopic","Escreva o tema do quiz.");
+      if(!/^\d+$/.test(raw)||n<1||n>MAX_AI_QUESTIONS)return invalid("aiCount","Escolha de 1 a "+MAX_AI_QUESTIONS+" perguntas.");
+      if(!types.length)return invalid("ty0","Marque pelo menos um tipo de pergunta.");
+      if(!blind&&had&&!sure){sure=true;b.textContent="Toque de novo para substituir o quiz atual";return say("Isso apaga o título e as perguntas do editor. Toque em Gerar de novo para confirmar.","warn")}
+      function lock(y){["aiGo","aiBlind"].forEach(function(id){if($(id))$(id).disabled=y})}
+      function restore(){var g=$(blind?"aiBlind":"aiGo");if(!g)return;lock(false);g.removeAttribute("aria-busy");g.textContent=blind?"Gerar às cegas":sure?"Toque de novo para substituir o quiz atual":"Gerar com revisão";g.focus()}
+      lock(true);b.setAttribute("aria-busy","true");b.textContent="Gerando perguntas…";
       ctl=window.AbortController?new AbortController():null;
       timer=setTimeout(function(){if(ctl)ctl.abort()},25000);
-      var job=fetch("/.netlify/functions/gerar-quiz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tema:tema,quantidade:n,tiposPermitidos:tipos}),signal:ctl?ctl.signal:undefined})
+      var job=fetch("/.netlify/functions/generate-quiz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:topic,count:n,allowedTypes:types}),signal:ctl?ctl.signal:undefined})
         .then(function(r){return r.text().then(function(t){
           var j=null;try{j=JSON.parse(t)}catch(e){}
-          if(!r.ok)fail((j&&j.erro)||(r.status===404?"A geração com IA não está disponível neste endereço.":"Não deu certo gerar o quiz. Tente de novo."));
+          if(!r.ok)fail((j&&j.error)||(r.status===404?"A geração com IA não está disponível neste endereço.":"Não deu certo gerar o quiz. Tente de novo."));
           var c=aiClean(j);if(!c)fail("A IA devolveu um quiz com defeito. Tente de novo.");
           return c})})
         .then(function(c){
           clearTimeout(timer);if(!active)return;
-          store.set(slot,{title:c.title,q:c.q,wip:wipOf(c.q[0],0)});
+          if(blind)return write(room+"/quizzes/"+newId(),{k:me.key,name:me.name,title:c.title,q:JSON.stringify(c.q),ai:"blind"},true).then(bump).then(function(){
+            teardown=null;
+            return popTo(function(){return lobby().then(function(){say("Quiz publicado às cegas com "+perguntas(c.q.length)+". Responda para liberar a edição.","good","publish")})},"lobby")});
+          store.set(slot,{title:c.title,q:c.q,wip:wipOf(c.q[0],0),ai:"review"});
           helpBack=function(){editor(quiz);say("Quiz gerado com "+perguntas(c.q.length)+". Revise cada pergunta antes de publicar.","good","idea")};
           goBack();
-        },function(e){
+        }).catch(function(e){
           clearTimeout(timer);if(!active)return;restore();
           if(e&&e.name==="AbortError")fail("A IA demorou demais. Tente de novo.");
           throw e;
         });
       run(job);say("Gerando as perguntas. Isso pode levar alguns segundos…");
-    },"tap");
+    }
+    on("aiGo",function(){generate(false)},"tap");
+    if($("aiBlind"))on("aiBlind",function(){generate(true)},"tap");
   }
   draw();
 }
@@ -660,7 +670,7 @@ function answer(quiz){
     },"none");
   }
   function finish(){
-    run(write(room+"/results/"+quiz.id+"_"+me.key,{quiz:quiz.id,k:me.key,s:p.s,t:qs.length},true).catch(function(e){if(e.status!==409&&e.status!==403)throw e})
+    run(write(room+"/results/"+quiz.id+"_"+me.key,{quiz:quiz.id,k:me.key,s:p.s,t:qs.length},true).catch(function(e){if(e.status===409)return;if(e.status!==403)throw e;if(quiz.k===me.key)fail("O banco recusou salvar sua resposta. Confira as regras do Firestore.")})
       .then(bump).then(function(){return popTo(function(){return lobby().then(function(){say("Você acertou "+p.s+" de "+qs.length+".","good","victory")})},"lobby")}));
   }
   draw();
