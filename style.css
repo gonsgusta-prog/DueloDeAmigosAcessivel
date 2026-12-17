@@ -32,3 +32,6 @@ html{scroll-padding-bottom:10rem}
 .help p{margin:0}
 .check input[type="checkbox"]{padding:0;margin:0;accent-color:var(--main)}
 fieldset legend{margin-top:.7rem}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:.8rem 0}
+.quiz-grid .card{margin:0;display:flex;flex-direction:column}
+main:has(.quiz-grid){max-width:64rem}
