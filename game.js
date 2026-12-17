@@ -616,14 +616,25 @@ function editor(quiz){
       function lock(y){["aiGo","aiBlind"].forEach(function(id){if($(id))$(id).disabled=y})}
       function restore(){var g=$(blind?"aiBlind":"aiGo");if(!g)return;lock(false);g.removeAttribute("aria-busy");g.textContent=blind?"Gerar às cegas":sure?"Toque de novo para substituir o quiz atual":"Gerar com revisão";g.focus()}
       lock(true);b.setAttribute("aria-busy","true");b.textContent="Gerando perguntas…";
-      ctl=window.AbortController?new AbortController():null;
-      timer=setTimeout(function(){if(ctl)ctl.abort()},25000);
-      var job=fetch("/.netlify/functions/generate-quiz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:topic,count:n,allowedTypes:types}),signal:ctl?ctl.signal:undefined})
-        .then(function(r){return r.text().then(function(t){
-          var j=null;try{j=JSON.parse(t)}catch(e){}
-          if(!r.ok)fail((j&&j.error)||(r.status===404?"A geração com IA não está disponível neste endereço.":"Não deu certo gerar o quiz. Tente de novo."));
-          var c=aiClean(j);if(!c)fail("A IA devolveu um quiz com defeito. Tente de novo.");
-          return c})})
+      var MAX_TRIES=4;
+      function request(attempt){
+        ctl=window.AbortController?new AbortController():null;
+        clearTimeout(timer);timer=setTimeout(function(){if(ctl)ctl.abort()},25000);
+        return fetch("/.netlify/functions/generate-quiz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:topic,count:n,allowedTypes:types}),signal:ctl?ctl.signal:undefined})
+          .then(function(r){return r.text().then(function(t){
+            var j=null;try{j=JSON.parse(t)}catch(e){}
+            if(!r.ok){
+              var busyAi=[429,502,503,504,529].indexOf(r.status)>=0||/sobrecarreg/i.test((j&&j.error)||"");
+              if(busyAi&&attempt<MAX_TRIES&&active){
+                clearTimeout(timer);b.textContent="IA ocupada. Tentativa "+(attempt+1)+" de "+MAX_TRIES+"…";say(b.textContent);
+                return new Promise(function(res){setTimeout(res,attempt*3000)}).then(function(){return active?request(attempt+1):null});
+              }
+              fail((j&&j.error)||(r.status===404?"A geração com IA não está disponível neste endereço.":"Não deu certo gerar o quiz. Tente de novo."));
+            }
+            var c=aiClean(j);if(!c)fail("A IA devolveu um quiz com defeito. Tente de novo.");
+            return c})});
+      }
+      var job=request(1)
         .then(function(c){
           clearTimeout(timer);if(!active)return;
           if(blind)return write(room+"/quizzes/"+newId(),{k:me.key,name:me.name,title:c.title,q:JSON.stringify(c.q),ai:"blind"},true).then(bump).then(function(){
