@@ -488,14 +488,14 @@ function kick(k){
     return write(room+"/banned/"+p.uid,{by:me.key}).then(function(){return wipe(k)}).then(function(){return del(room+"/names/"+k)}).then(bump)});
 }
 function leave(){
-  return wipe(me.key).then(function(){return del(room+"/names/"+me.key)})
+  return wipe(me.key).then(bump)
+  .then(function(){return del(room+"/names/"+me.key)})
   .then(function(){return list(room+"/names")}).then(function(left){
     if(!left.length)return del(room);
     if(host===me.key){
       var next=left.slice().sort(function(a,b){return a.name.localeCompare(b.name,"pt-BR")})[0];
-      return api(room,{method:"PATCH",body:JSON.stringify({fields:{host:{stringValue:next.uid}}})},"?updateMask.fieldPaths=host&currentDocument.exists=true").then(bump);
+      return api(room,{method:"PATCH",body:JSON.stringify({fields:{host:{stringValue:next.uid},v:{stringValue:newId()}}})},"?updateMask.fieldPaths=host&updateMask.fieldPaths=v&currentDocument.exists=true");
     }
-    return bump();
   }).then(function(){
     store.set("sala.last",null);names=null;forget(room,me.key);return toHome(function(){play("exitRoom");say("Você saiu da sala.","good","none")})});
 }
