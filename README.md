@@ -99,11 +99,13 @@ Para configurar uma nova instalação:
 1. Crie ou selecione um projeto no [Firebase Console](https://console.firebase.google.com/).
 2. Ative o provedor de autenticação Google.
 3. Configure o Firestore Database.
-4. Ajuste as regras do Firestore para permitir apenas as operações necessárias ao jogo.
+4. Ajuste as regras do Firestore para permitir apenas as operações necessárias ao jogo. Não reutilize as regras nem as credenciais de produção de outra pessoa sem revisá-las.
 5. Atualize a configuração do Firebase no `game.js` se estiver usando outro projeto.
 6. Cadastre os domínios locais e de produção autorizados no Firebase Authentication.
 
-A configuração pública do Firebase identifica o projeto no navegador, mas as regras do Firestore continuam sendo essenciais para proteger os dados.
+A configuração do Firebase presente no frontend identifica o projeto no navegador; ela não substitui as regras de segurança. Para publicar sua própria instalação, crie um projeto Firebase separado e substitua a configuração no `game.js`. Assim, seus usuários, dados, limites e custos ficam separados do projeto usado pelo autor.
+
+As credenciais de um projeto Firebase para web podem ser visíveis no navegador, mas isso não torna o banco público automaticamente. O risco principal está nas regras do Firestore, no abuso de operações e na ausência de limites ou monitoramento. Nunca coloque neste repositório chaves privadas, tokens de servidor, credenciais de administrador ou a chave da Gemini API.
 
 ## Desenvolvimento local
 
@@ -164,6 +166,9 @@ Se ela for movida para a raiz do repositório ou receber outro nome, o endpoint 
 - Nunca publique chaves da Gemini API no GitHub.
 - Use variáveis de ambiente no Netlify para credenciais e segredos.
 - Mantenha as regras do Firestore revisadas antes de colocar o jogo em produção.
+- Use um projeto Firebase próprio para cada instalação e não dependa do projeto de produção do autor.
+- Ative App Check quando apropriado, monitore o uso e configure alertas de orçamento e consumo no Google Cloud/Firebase.
+- Teste as regras do Firestore no Rules Playground ou no Firebase Emulator Suite antes de publicar.
 - Valide os dados recebidos tanto no frontend quanto na função serverless.
 - Ao expor uma chave acidentalmente, revogue-a e gere outra imediatamente.
 
@@ -173,4 +178,6 @@ O projeto está em desenvolvimento contínuo. A branch `main` contém a versão 
 
 ## Licença
 
-Nenhuma licença de uso foi definida ainda. Até que uma licença seja adicionada ao repositório, todos os direitos sobre o código permanecem reservados ao autor.
+Este projeto é distribuído sob a licença [MIT](LICENSE). Você pode usar, copiar, modificar, publicar e distribuir o código, inclusive em projetos comerciais, desde que preserve o aviso de copyright e o texto da licença.
+
+As configurações, dados, contas, chaves e recursos de serviços externos — como Firebase, Google Cloud, Gemini API e Netlify — não fazem parte da licença do código e devem ser substituídos pelos recursos do próprio usuário.
