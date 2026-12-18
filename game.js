@@ -329,7 +329,7 @@ function home(){scr="home";live=false;names=null;
 var HELP={
   home:{title:'Ajuda: tela inicial',body:function(){return'<h2>O que é o jogo</h2><p>Um quiz entre amigos. Você cria perguntas e seus amigos respondem. Depois o placar mostra os acertos.</p><h2>Login com Google</h2><p>Você entra com sua conta Google. Não pedimos senha nem criamos conta separada. O e-mail só identifica sua conta; seu nome, suas salas e seus quizzes ficam vinculados a ela.</p><h2>Por que pedir o nome</h2><p>O nome é o apelido que aparece na sala e nos quizzes. Sugerimos o primeiro nome da sua conta Google, mas você pode editar antes de entrar ou criar uma sala.</p><h2>Criar sala ou entrar por convite</h2><p>Criar sala nova começa um grupo seu. Para entrar no grupo de um amigo, abra o link que ele mandar, escreva seu apelido e toque em Entrar na sala.</p><h2>Alterar nome</h2><p>Seu nome fica salvo na sua conta. Para mudar, toque em Alterar nome. Seus quizzes e pontos continuam.</p><h2>Suas salas</h2><p>São as salas em que você participa. Elas ficam vinculadas à sua conta Google para você voltar quando quiser.</p><h2>Sair da conta</h2><p>Você sai da sua conta Google neste celular. Ao entrar de novo com a mesma conta, seu nome, suas salas, seus quizzes e pontos voltam automaticamente.</p>'}},
   lobby:{title:'Ajuda: sala',body:function(){return'<h2>Responder e criar quiz</h2><p>Toque em Responder para jogar o quiz de um amigo. Cada quiz só pode ser respondido uma vez. Toque em Criar um quiz para fazer o seu. O mínimo é de '+perguntas(MIN)+'.</p><h2>Seções e quizzes</h2><p>Os quizzes aparecem em fileiras: Mais populares e Pendentes. Toque em Ver todos os quizzes para ver a lista completa.</p><h2>Placar de acertos</h2><p>Cada resposta certa vale 1 ponto. O placar mostra quantas cada pessoa acertou, do total que respondeu.</p><h2>O card de cada quiz</h2><p>Mostra o nome do quiz, quem fez e quem já respondeu (até 3 nomes). Se você já respondeu, mostra seus acertos. Também tem o botão para compartilhar o link do quiz.</p><h2>Voltar ao início</h2><p>Você sai desta tela, mas continua na sala.</p><h2>Sair da sala de vez</h2><p>Apaga seu nome, seus quizzes e suas respostas nesta sala. Antes de apagar, o jogo pede uma confirmação.</p><h2>O que o dono pode fazer</h2><p>Quem criou a sala pode apagar quizzes, remover jogadores e encerrar a sala. Remover apaga os quizzes e as respostas da pessoa, e ela pode entrar de novo pelo link. Encerrar a sala apaga tudo e não pode ser desfeito.</p><h2>Sua conta Google</h2><p>Você está conectado com sua conta Google. O nome e os quizzes ficam vinculados a ela, então ao entrar de novo em outro aparelho seus dados continuam disponíveis.</p>'}},
-  editor:{title:'Ajuda: criar quiz',body:function(){return'<h2>Nome do quiz</h2><p>É obrigatório para publicar. É por ele que os amigos reconhecem o quiz.</p><h2>Pergunta</h2><p>Escreva o que o amigo vai responder. Se faltar inspiração, toque em Me dê uma ideia de pergunta.</p><h2>Com alternativas</h2><p>Escreva de 2 a 4 respostas e marque a certa. Quem joga escolhe tocando nos botões.</p><h2>Mais de uma certa</h2><p>Você pode marcar várias. Quem joga precisa marcar todas as certas, e só elas.</p><h2>Resposta escrita</h2><p>Quem joga digita a resposta. Maiúsculas, acentos e espaços no começo ou no fim não importam. O resto precisa ser igual.</p><h2>Respostas com número</h2><p>Escreva só o número (ex.: 24). Quem responder verá o teclado de números. Vírgula e ponto valem igual, e zeros à esquerda não contam.</p><h2>Gerar perguntas com IA</h2><p>Toque em Gerar perguntas com IA, escreva o tema, escolha quantas perguntas e quais tipos. O título e as perguntas que estavam no editor são substituídos. Em Gerar com revisão, a IA pode errar, então revise tudo antes de publicar. Em Gerar às cegas, o quiz é publicado direto e você só pode editar depois de responder. Apagar é sempre possível. Os quizzes feitos com IA mostram um rótulo.</p><h2>Guardar e publicar</h2><p>Guardar e ir para a próxima salva a pergunta. Quando terminar, toque em Publicar quiz ou Salvar mudanças.</p><h2>Rascunho</h2><p>O que você digita fica salvo neste celular. Os amigos só veem depois de publicar ou salvar. Ao editar, Descartar mudanças volta ao quiz publicado.</p>'}}
+  editor:{title:'Ajuda: criar quiz',body:function(){return'<h2>Nome do quiz</h2><p>É obrigatório para publicar. É por ele que os amigos reconhecem o quiz.</p><h2>Pergunta</h2><p>Escreva o que o amigo vai responder. Se faltar inspiração, toque em Me dê uma ideia de pergunta.</p><h2>Tipo de pergunta</h2><p>No menu Tipo de pergunta, escolha entre Com alternativas, Resposta escrita e Verdadeiro ou falso. Ao trocar de tipo, o que você já escreveu é mantido.</p><h2>Com alternativas</h2><p>Escreva de 2 a 4 respostas e marque a certa. Quem joga escolhe tocando nos botões.</p><h2>Mais de uma certa</h2><p>Você pode marcar várias. Quem joga precisa marcar todas as certas, e só elas.</p><h2>Resposta escrita</h2><p>Quem joga digita a resposta. Maiúsculas, acentos e espaços no começo ou no fim não importam. O resto precisa ser igual.</p><h2>Respostas com número</h2><p>Escreva só o número (ex.: 24). Quem responder verá o teclado de números. Vírgula e ponto valem igual, e zeros à esquerda não contam.</p><h2>Verdadeiro ou falso</h2><p>O campo Pergunta vira Afirmação. Escreva uma frase que possa ser verdadeira ou falsa, por exemplo: "Eu já morei em outro país". Depois marque se ela é verdadeira ou falsa. É obrigatório marcar para publicar. Quem joga toca em Verdadeiro ou Falso.</p><h2>Gerar perguntas com IA</h2><p>Toque em Gerar perguntas com IA, escreva o tema, escolha quantas perguntas e quais tipos. O título e as perguntas que estavam no editor são substituídos. Em Gerar com revisão, a IA pode errar, então revise tudo antes de publicar. Em Gerar às cegas, o quiz é publicado direto e você só pode editar depois de responder. Apagar é sempre possível. Os quizzes feitos com IA mostram um rótulo.</p><h2>Guardar e publicar</h2><p>Guardar e ir para a próxima salva a pergunta. Quando terminar, toque em Publicar quiz ou Salvar mudanças.</p><h2>Rascunho</h2><p>O que você digita fica salvo neste celular. Os amigos só veem depois de publicar ou salvar. Ao editar, Descartar mudanças volta ao quiz publicado.</p>'}}
 };
 function help(topic,returnFn){
   helpFrom=scr;helpBack=returnFn;history.pushState({s:"help"},"");scr="help";
@@ -646,13 +646,19 @@ setInterval(function(){
     return load().then(function(people){if(!live)return;if(!people.some(function(p){return p.id===me.key&&p.uid===auth.uid})){forget(room,me.key);toHome(function(){say("Você não está mais nesta sala.","warn","roomLost")});return}var news=paint(people);if(news)say(news)});
   }).catch(function(){});
 },6000);
-var AI_TYPES=[{id:"choice",label:"Múltipla escolha (apenas uma resposta correta)"},{id:"selection",label:"Múltipla seleção (mais de uma resposta correta)"},{id:"text",label:"Resposta digitada (texto ou número livre)"}];
+var AI_TYPES=[{id:"choice",label:"Múltipla escolha (apenas uma resposta correta)"},{id:"selection",label:"Múltipla seleção (mais de uma resposta correta)"},{id:"text",label:"Resposta digitada (texto ou número livre)"},{id:"truefalse",label:"Verdadeiro ou falso (afirmação)"}];
+function isTF(x){return x.o.length===2&&x.o[0]==="Verdadeiro"&&x.o[1]==="Falso"&&x.a.length===1}
 function aiClean(x){
   if(!x||typeof x.title!=="string"||!Array.isArray(x.questions)||!x.questions.length)return null;
   var title=x.title.trim().slice(0,60),out=[];
   if(!title)return null;
   for(var k=0;k<x.questions.length;k++){
     var p=x.questions[k];
+    if(p&&p.kind==="truefalse"){
+      var s=typeof p.q==="string"?p.q.trim().slice(0,160):"";
+      if(!s||typeof p.v!=="boolean")return null;
+      out.push({q:s,o:["Verdadeiro","Falso"],a:[p.v?0:1]});continue;
+    }
     if(!p||typeof p.q!=="string"||!Array.isArray(p.o)||!Array.isArray(p.a))return null;
     var q=p.q.trim().slice(0,160),o=p.o.map(function(v){return String(v).trim().slice(0,80)}),a=p.a;
     if(!q||o.length<1||o.length>4||o.some(function(v){return!v}))return null;
@@ -662,13 +668,13 @@ function aiClean(x){
   }
   return{title:title,q:out};
 }
-function wipOf(x,i){var t=x.o.length===1;return{i:i,q:x.q,type:t?"text":"choice",o:t?["","","",""]:[0,1,2,3].map(function(n){return x.o[n]||""}),t:t?x.o[0]:"",a:t?[]:x.a.slice()}}
+function wipOf(x,i){var t=x.o.length===1,f=isTF(x);return{i:i,q:x.q,type:t?"text":f?"truefalse":"choice",o:t?["","","",""]:[0,1,2,3].map(function(n){return x.o[n]||""}),t:t?x.o[0]:"",a:t?[]:x.a.slice(),v:f?x.a[0]:null}}
 function editor(quiz){
   scr="editor";
   var slot="sala.draft."+room+me.key+(quiz?quiz.id:""),d=store.get(slot)||(quiz?{title:quiz.title,q:JSON.parse(quiz.q)}:{title:"",q:[]});
-  var i=d.wip&&d.wip.i>=0&&d.wip.i<=d.q.length?d.wip.i:(quiz?0:d.q.length),type,right;
+  var i=d.wip&&d.wip.i>=0&&d.wip.i<=d.q.length?d.wip.i:(quiz?0:d.q.length),type,right,tfv=null;
   function keep(){store.set(slot,d)}
-  function snap(){var o=[];for(var n=0;n<4;n++)o.push($("o"+n).value);return{i:i,q:$("q").value,type:type,o:o,t:$("t").value,a:right.slice()}}
+  function snap(){var o=[];for(var n=0;n<4;n++)o.push($("o"+n).value);return{i:i,q:$("q").value,type:type,o:o,t:$("t").value,a:right.slice(),v:tfv}}
   function hold(){if(!$("q")||!$("t"))return;d.wip=snap();keep()}
   function stash(){
     if(!$("q")||!$("t"))return;
@@ -677,13 +683,16 @@ function editor(quiz){
   teardown=function(){stash();if(quiz&&JSON.stringify(d)===JSON.stringify({title:quiz.title,q:JSON.parse(quiz.q)}))store.set(slot,null)};
   function draw(){
     var w=d.wip&&d.wip.i===i?d.wip:null,x=d.q[i]||{q:"",o:[],a:[]},qv,ov=[],tv,n;
-    if(w){type=w.type==="text"?"text":"choice";right=(w.a||[]).slice();qv=w.q||"";for(n=0;n<4;n++)ov[n]=(w.o&&w.o[n])||"";tv=w.t||""}
-    else{type=x.o.length===1?"text":"choice";right=x.a.slice();qv=x.q;for(n=0;n<4;n++)ov[n]=type==="choice"&&x.o[n]||"";tv=type==="text"?x.o[0]:""}
-    var h='<label for="title">Nome do quiz</label><input id="title" maxlength="60" value="'+esc(d.title)+'"><button type="button" id="ai">Gerar perguntas com IA</button><label for="q">Pergunta</label><input id="q" maxlength="160" value="'+esc(qv)+'"><button type="button" id="idea">Me dê uma ideia de pergunta</button>'+
-      '<h2>Como o amigo vai responder?</h2><button type="button" id="tc"></button><button type="button" id="tt"></button>'+
+    if(w){type=w.type==="text"||w.type==="truefalse"?w.type:"choice";tfv=w.v===0||w.v===1?w.v:null;right=(w.a||[]).slice();qv=w.q||"";for(n=0;n<4;n++)ov[n]=(w.o&&w.o[n])||"";tv=w.t||""}
+    else{type=x.o.length===1?"text":isTF(x)?"truefalse":"choice";tfv=type==="truefalse"?x.a[0]:null;right=x.a.slice();qv=x.q;for(n=0;n<4;n++)ov[n]=type!=="text"&&x.o[n]||"";tv=type==="text"?x.o[0]:""}
+    var h='<label for="title">Nome do quiz</label><input id="title" maxlength="60" value="'+esc(d.title)+'"><button type="button" id="ai">Gerar perguntas com IA</button><label for="q" id="qlabel">Pergunta</label><p id="q-hint" hidden>Escreva uma frase que possa ser verdadeira ou falsa. Por exemplo: &quot;Eu já morei em outro país&quot;.</p><input id="q" maxlength="160" value="'+esc(qv)+'"><button type="button" id="idea">Me dê uma ideia de pergunta</button>'+
+      '<h2>Como o amigo vai responder?</h2><label for="type">Tipo de pergunta</label><select id="type"><option value="choice">Com alternativas</option><option value="text">Resposta escrita</option><option value="truefalse">Verdadeiro ou falso</option></select>'+
       '<div id="choice"><p>Escreva de 2 a 4 respostas. Depois toque no botão da resposta certa.</p>';
     for(n=0;n<4;n++)h+='<label for="o'+n+'">Resposta '+(n+1)+(n>1?" (se quiser)":"")+'</label><input id="o'+n+'" maxlength="80" value="'+esc(ov[n])+'"><button type="button" id="c'+n+'"></button>';
     h+='</div><div id="text"><p id="t-hint">O amigo vai digitar a resposta. Prefira palavras únicas ou números (ex.: &quot;Azul&quot; ou &quot;1998&quot;). Só o que você escrever aqui vale. Letras maiúsculas e acentos não importam. Se a resposta for um número, escreva só o número (ex.: 24, e não &quot;24 horas&quot;), porque quem responder verá o teclado de números.</p><label for="t">Resposta certa</label><input id="t" aria-describedby="t-hint" maxlength="80" value="'+esc(tv)+'"></div>'+
+      '<div id="tf"><fieldset aria-describedby="tf-hint"><legend>Qual é a resposta certa?</legend><p id="tf-hint">Marque se a afirmação que você escreveu é verdadeira ou falsa.</p>'+
+      '<label class="check" for="tf0"><input type="radio" name="tfv" id="tf0" value="0"'+(tfv===0?" checked":"")+'>A afirmação é verdadeira</label>'+
+      '<label class="check" for="tf1"><input type="radio" name="tfv" id="tf1" value="1"'+(tfv===1?" checked":"")+'>A afirmação é falsa</label></fieldset></div>'+
       '<button type="button" class="primary" id="add">Guardar e ir para a próxima</button><button type="button" id="publish">'+(quiz?"Salvar mudanças":"Publicar quiz")+"</button>"+
       (i>0?'<button type="button" id="prev">Pergunta anterior</button>':"")+(i<d.q.length?'<button type="button" id="drop">Apagar esta pergunta</button>':"")+(quiz?'<button type="button" id="discard">Descartar mudanças</button>':"")+'<button type="button" id="how">Ajuda desta tela</button><button type="button" id="cancel">Voltar para a sala</button>';
     show("Pergunta "+(i+1),h);mark();
@@ -693,7 +702,12 @@ function editor(quiz){
     if(quiz)on("discard",function(){if(twice($("discard"),"Toque de novo para descartar")){play("remove");teardown=null;store.set(slot,null);goBack()}},"none");
     on("idea",function(){var n;do{n=Math.floor(Math.random()*IDEAS.length)}while(n===lastIdea);lastIdea=n;
       $("q").value=IDEAS[n];$("q").removeAttribute("aria-invalid");$("q").focus();hold();say("Pergunta sugerida: "+IDEAS[n])},"idea");
-    on("tc",function(){type="choice";mark();hold();say("Com alternativas.")},"option");on("tt",function(){type="text";mark();hold();say("Resposta escrita.")},"option");
+    var TYPE_SAY={choice:"Com alternativas.",text:"Resposta escrita.",truefalse:"Verdadeiro ou falso."};
+    $("type").onchange=function(){
+      if(busy||!TYPE_SAY[this.value]){this.value=type;return}
+      play("option");type=this.value;mark();hold();say(TYPE_SAY[type]);
+    };
+    [0,1].forEach(function(n){$("tf"+n).onchange=function(){tfv=n;play("check");hold()}});
     [0,1,2,3].forEach(function(n){on("c"+n,function(){var p=right.indexOf(n);if(p<0)right.push(n);else right.splice(p,1);play(p<0?"check":"uncheck");mark();hold();say($("c"+n).textContent)},"none")});
     on("add",function(){if(take()){i++;draw();say("Pergunta guardada.","good","save")}},"none");
     if($("prev"))on("prev",function(){if($("q").value.trim()&&!take())return;play("prev");i--;draw()},"none");
@@ -711,18 +725,22 @@ function editor(quiz){
     },"none");
   }
   function mark(){
-    $("choice").hidden=type!=="choice";$("text").hidden=type!=="text";
-    [["tc","choice","Com alternativas"],["tt","text","Resposta escrita"]].forEach(function(b){var y=type===b[1];$(b[0]).textContent=(y?"✓ Escolhido: ":"Escolher: ")+b[2];$(b[0]).className=y?"primary":"";$(b[0]).setAttribute("aria-pressed",String(y))});
+    var tf=type==="truefalse";
+    $("choice").hidden=type!=="choice";$("text").hidden=type!=="text";$("tf").hidden=!tf;
+    $("type").value=type;
+    $("qlabel").textContent=tf?"Afirmação":"Pergunta";$("q-hint").hidden=!tf;
+    if(tf)$("q").setAttribute("aria-describedby","q-hint");else $("q").removeAttribute("aria-describedby");
     for(var n=0;n<4;n++){var y=right.indexOf(n)>=0;$("c"+n).textContent=y?"✓ Resposta "+(n+1)+" é a certa":"Marcar resposta "+(n+1)+" como certa";$("c"+n).className=y?"primary":"";$("c"+n).setAttribute("aria-pressed",String(y))}
   }
   function take(silent){
     var q=$("q").value.trim(),o=[],a=[],bad=-1;
-    if(type==="text"){var t=$("t").value.trim();if(t){o=[t];a=[0]}}
+    if(type==="truefalse"){if(tfv===0||tfv===1){o=["Verdadeiro","Falso"];a=[tfv]}}
+    else if(type==="text"){var t=$("t").value.trim();if(t){o=[t];a=[0]}}
     else for(var n=0;n<4;n++){var v=$("o"+n).value.trim(),y=right.indexOf(n)>=0;if(v){if(y)a.push(o.length);o.push(v)}else if(y&&bad<0)bad=n}
-    var err=!q?"Escreva a pergunta.":type==="text"?(o.length?"":"Escreva a resposta certa."):o.length<2?"Escreva pelo menos 2 respostas.":bad>=0?"Você marcou uma resposta vazia.":a.length?"":"Marque a resposta certa.";
+    var err=!q?(type==="truefalse"?"Escreva a afirmação.":"Escreva a pergunta."):type==="truefalse"?(o.length?"":"Marque se a afirmação é verdadeira ou falsa."):type==="text"?(o.length?"":"Escreva a resposta certa."):o.length<2?"Escreva pelo menos 2 respostas.":bad>=0?"Você marcou uma resposta vazia.":a.length?"":"Marque a resposta certa.";
     if(err){
       if(silent)return false;
-      var field=!q?"q":type==="text"?"t":o.length<2?"o"+[0,1,2,3].filter(function(n){return!$("o"+n).value.trim()})[0]:bad>=0?"o"+bad:"c0";
+      var field=!q?"q":type==="truefalse"?"tf0":type==="text"?"t":o.length<2?"o"+[0,1,2,3].filter(function(n){return!$("o"+n).value.trim()})[0]:bad>=0?"o"+bad:"c0";
       invalid(field,err);return false}
     delete d.wip;d.q[i]={q:q,o:o,a:a};keep();return true;
   }
@@ -797,7 +815,7 @@ function answer(quiz){
     if(p.i>=qs.length)return finish();
     var x=qs[p.i],text=x.o.length===1,expected=text?x.o[0].trim():"",inputMode=/^\d+$/.test(expected)?"numeric":/^\d+[.,]\d+$/.test(expected)?"decimal":"";
     show("Pergunta "+(p.i+1)+" de "+qs.length,'<h2 id="q-title">'+esc(x.q)+"</h2>"+(text?'<label for="typed">Sua resposta'+(inputMode?" (número)":"")+'</label><input id="typed" type="text" maxlength="80" autocomplete="off" aria-describedby="q-title"'+(inputMode?' inputmode="'+inputMode+'"':"")+'>':
-      "<p>"+(x.a.length>1?"Toque em todas as certas.":"Toque em uma resposta.")+"</p>"+'<div role="group" aria-labelledby="q-title">'+x.o.map(function(o,i){return'<button type="button" data-o="'+i+'" aria-pressed="false">'+esc(o)+"</button>"}).join("")+"</div>")+
+      "<p>"+(isTF(x)?"Toque em Verdadeiro ou Falso.":x.a.length>1?"Toque em todas as certas.":"Toque em uma resposta.")+"</p>"+'<div role="group" aria-labelledby="q-title">'+x.o.map(function(o,i){return'<button type="button" data-o="'+i+'" aria-pressed="false">'+esc(o)+"</button>"}).join("")+"</div>")+
       '<button type="button" class="primary" id="ok">Confirmar resposta</button><button type="button" id="stop">Voltar para a sala</button>');
     on("stop",goBack,"none");
     var sel=[],opts=document.querySelectorAll("[data-o]");

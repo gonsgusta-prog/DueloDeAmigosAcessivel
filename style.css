@@ -4,7 +4,7 @@ html{font-size:var(--size)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.5;overflow-wrap:anywhere}
 main{max-width:34rem;margin:auto;padding:1rem 1rem 3rem}
 h1,h2{line-height:1.2}h1{background:var(--sun);color:#101a33;border-radius:1.5rem;padding:1rem;text-align:center}
-button,input,textarea{font:inherit;color:inherit;width:100%;min-height:3.2rem;border-radius:.9rem;border:3px solid var(--main);padding:.6rem .8rem;margin:.35rem 0;background:var(--card)}
+button,input,textarea,select{font:inherit;color:inherit;width:100%;min-height:3.2rem;border-radius:.9rem;border:3px solid var(--main);padding:.6rem .8rem;margin:.35rem 0;background:var(--card)}
 button{font-weight:700;cursor:pointer}button.primary{background:var(--main);color:var(--on)}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 label{display:block;font-weight:700;margin-top:.7rem}
@@ -30,7 +30,7 @@ html{scroll-padding-bottom:10rem}
 #msg:empty{padding:0;border:0;min-height:0;box-shadow:none}
 .help h2{color:var(--head);font-size:1.3rem;font-weight:700;margin:1.5rem 0 .25rem}
 .help p{margin:0}
-.check input[type="checkbox"]{padding:0;margin:0;accent-color:var(--main)}
+.check input[type="checkbox"],.check input[type="radio"]{padding:0;margin:0;accent-color:var(--main)}
 fieldset legend{margin-top:.7rem}
 .quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:.8rem 0}
 .quiz-grid .card{margin:0;display:flex;flex-direction:column}
