@@ -49,3 +49,47 @@ main:has(.quiz-grid){max-width:64rem}
 .card-footer button{min-height:48px;margin:0;padding:8px 12px}
 .card-actions{display:flex;flex-wrap:wrap;gap:8px}
 .card-actions button{flex:1 1 auto;width:auto;min-width:0}
+
+/* ====== MELHORIA 1: Encerrar sala ====== */
+.danger-sep{border:0;border-top:2px dashed rgba(255,179,184,.35);margin:1.6rem 0 1rem}
+.danger-note{color:var(--bad);font-weight:700;font-size:.85em;margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.06em}
+button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+button.danger.primary{background:#a3151f;color:#fff;border-color:#ff9aa2}
+button.danger.primary:disabled{background:#4a1014;color:#ffb3b8;border-color:#7a2a30;border-style:dashed;opacity:.8}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(8,16,42,.92);display:flex;align-items:flex-start;justify-content:center;padding:1rem;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-box{max-width:30rem;width:100%;background:var(--card);border-radius:1rem;padding:1.25rem;margin:auto;border:3px solid var(--main)}
+.modal-box.modal-critical{border-color:var(--bad);border-width:4px;background:#20080e}
+.modal-box h2{color:var(--bad);margin:0 0 .5rem;font-size:1.25rem}
+.modal-box p{margin:.4rem 0}
+.modal-box ul{margin:.5rem 0 .8rem}
+.modal-box code{background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:.9em;word-break:break-all;color:var(--ink)}
+.modal-box > label:not(.check){margin-top:1rem}
+.modal-box .check{margin:1rem 0;padding:.6rem .7rem;border:2px dashed rgba(255,179,184,.35);border-radius:.9rem;align-items:flex-start}
+.modal-box .check input{width:1.8rem;min-height:1.8rem;flex:none;margin-top:.15rem}
+body:has(.modal-overlay){overflow:hidden}
+
+/* ====== MELHORIA 2: Seções estilo Netflix ====== */
+.netflix-section{margin:1.1rem 0}
+.section-title{margin:0 0 .45rem;font-size:1.05rem;font-weight:700;color:var(--head);letter-spacing:.01em}
+.carousel{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  overflow-y:visible;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 4px 12px;
+  margin:0 -4px;
+  scrollbar-width:none;
+}
+.carousel::-webkit-scrollbar{display:none}
+.carousel > .card{
+  flex:0 0 280px;
+  max-width:85vw;
+  scroll-snap-align:start;
+  margin:0;
+}
+.carousel > .card h3{font-size:1rem}
+.carousel > .card .card-footer button{min-height:44px;padding:6px 10px;font-size:.92em}
+

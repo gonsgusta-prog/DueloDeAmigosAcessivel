@@ -127,7 +127,7 @@ function popTo(fn,floor){
   });
 }
 function goHome(){live=false;names=null;store.set("sala.inRoom",false);history.replaceState({s:"home"},"",location.pathname);home()}
-function toHome(fn){live=false;store.set("sala.inRoom",false);lastVisitInit=false;return popTo(function(){goHome();if(fn)fn()},"home")}
+function toHome(fn){live=false;store.set("sala.inRoom",false);return popTo(function(){goHome();if(fn)fn()},"home")}
 function lobbyEntry(id){var s=history.state&&history.state.s,u="#sala="+id;
   if(!s||s==="home")history.pushState({s:"lobby"},"",u);else history.replaceState({s:"lobby"},"",u)}
 function startAnswer(q){history.pushState({s:"answer"},"");answer(q)}
@@ -260,7 +260,7 @@ function rename(){
     return Promise.all(rooms.map(function(r,i){
       if(!all[i].some(function(p){return p.uid===auth.uid}))return;
       return write(r.id+"/names/"+auth.uid,{uid:auth.uid,name:name}).then(function(){return list(r.id+"/quizzes")}).then(function(found){
-        return Promise.all(found.filter(function(q){return q.k===auth.uid}).map(function(q){return write(r.id+"/quizzes/"+q.id,{k:q.k,name:name,title:q.title,q:q.q,ai:q.ai||"",criadoEm:q.criadoEm||""})}));
+        return Promise.all(found.filter(function(q){return q.k===auth.uid}).map(function(q){return write(r.id+"/quizzes/"+q.id,{k:q.k,name:name,title:q.title,q:q.q,ai:q.ai||""})}));
       }).then(function(){r.name=name;return api(r.id,{method:"PATCH",body:JSON.stringify({fields:{v:{stringValue:newId()}}})},"?updateMask.fieldPaths=v&currentDocument.exists=true")});
     }));
   }).then(function(){
@@ -328,7 +328,7 @@ function home(){scr="home";live=false;names=null;
 }
 var HELP={
   home:{title:'Ajuda: tela inicial',body:function(){return'<h2>O que é o jogo</h2><p>Um quiz entre amigos. Você cria perguntas e seus amigos respondem. Depois o placar mostra os acertos.</p><h2>Login com Google</h2><p>Você entra com sua conta Google. Não pedimos senha nem criamos conta separada. O e-mail só identifica sua conta; seu nome, suas salas e seus quizzes ficam vinculados a ela.</p><h2>Por que pedir o nome</h2><p>O nome é o apelido que aparece na sala e nos quizzes. Sugerimos o primeiro nome da sua conta Google, mas você pode editar antes de entrar ou criar uma sala.</p><h2>Criar sala ou entrar por convite</h2><p>Criar sala nova começa um grupo seu. Para entrar no grupo de um amigo, abra o link que ele mandar, escreva seu apelido e toque em Entrar na sala.</p><h2>Alterar nome</h2><p>Seu nome fica salvo na sua conta. Para mudar, toque em Alterar nome. Seus quizzes e pontos continuam.</p><h2>Suas salas</h2><p>São as salas em que você participa. Elas ficam vinculadas à sua conta Google para você voltar quando quiser.</p><h2>Sair da conta</h2><p>Você sai da sua conta Google neste celular. Ao entrar de novo com a mesma conta, seu nome, suas salas, seus quizzes e pontos voltam automaticamente.</p>'}},
-  lobby:{title:'Ajuda: sala',body:function(){return'<h2>Responder e criar quiz</h2><p>Toque em Responder para jogar o quiz de um amigo. Cada quiz só pode ser respondido uma vez. Toque em Criar um quiz para fazer o seu. O mínimo é de '+perguntas(MIN)+'.</p><h2>Seções e quizzes</h2><p>Os quizzes aparecem em fileiras: Mais populares, Novos e Pendentes. Toque em Ver todos os quizzes para ver a lista completa.</p><h2>Placar de acertos</h2><p>Cada resposta certa vale 1 ponto. O placar mostra quantas cada pessoa acertou, do total que respondeu.</p><h2>O card de cada quiz</h2><p>Mostra o nome do quiz, quem fez e quem já respondeu (até 3 nomes). Se você já respondeu, mostra seus acertos. Também tem o botão para compartilhar o link do quiz.</p><h2>Voltar ao início</h2><p>Você sai desta tela, mas continua na sala.</p><h2>Sair da sala de vez</h2><p>Apaga seu nome, seus quizzes e suas respostas nesta sala. Antes de apagar, o jogo pede uma confirmação.</p><h2>O que o dono pode fazer</h2><p>Quem criou a sala pode apagar quizzes, remover jogadores e encerrar a sala. Remover apaga os quizzes e as respostas da pessoa, e ela pode entrar de novo pelo link. Encerrar a sala apaga tudo e não pode ser desfeito.</p><h2>Sua conta Google</h2><p>Você está conectado com sua conta Google. O nome e os quizzes ficam vinculados a ela, então ao entrar de novo em outro aparelho seus dados continuam disponíveis.</p>'}},
+  lobby:{title:'Ajuda: sala',body:function(){return'<h2>Responder e criar quiz</h2><p>Toque em Responder para jogar o quiz de um amigo. Cada quiz só pode ser respondido uma vez. Toque em Criar um quiz para fazer o seu. O mínimo é de '+perguntas(MIN)+'.</p><h2>Seções e quizzes</h2><p>Os quizzes aparecem em fileiras: Mais populares e Pendentes. Toque em Ver todos os quizzes para ver a lista completa.</p><h2>Placar de acertos</h2><p>Cada resposta certa vale 1 ponto. O placar mostra quantas cada pessoa acertou, do total que respondeu.</p><h2>O card de cada quiz</h2><p>Mostra o nome do quiz, quem fez e quem já respondeu (até 3 nomes). Se você já respondeu, mostra seus acertos. Também tem o botão para compartilhar o link do quiz.</p><h2>Voltar ao início</h2><p>Você sai desta tela, mas continua na sala.</p><h2>Sair da sala de vez</h2><p>Apaga seu nome, seus quizzes e suas respostas nesta sala. Antes de apagar, o jogo pede uma confirmação.</p><h2>O que o dono pode fazer</h2><p>Quem criou a sala pode apagar quizzes, remover jogadores e encerrar a sala. Remover apaga os quizzes e as respostas da pessoa, e ela pode entrar de novo pelo link. Encerrar a sala apaga tudo e não pode ser desfeito.</p><h2>Sua conta Google</h2><p>Você está conectado com sua conta Google. O nome e os quizzes ficam vinculados a ela, então ao entrar de novo em outro aparelho seus dados continuam disponíveis.</p>'}},
   editor:{title:'Ajuda: criar quiz',body:function(){return'<h2>Nome do quiz</h2><p>É obrigatório para publicar. É por ele que os amigos reconhecem o quiz.</p><h2>Pergunta</h2><p>Escreva o que o amigo vai responder. Se faltar inspiração, toque em Me dê uma ideia de pergunta.</p><h2>Com alternativas</h2><p>Escreva de 2 a 4 respostas e marque a certa. Quem joga escolhe tocando nos botões.</p><h2>Mais de uma certa</h2><p>Você pode marcar várias. Quem joga precisa marcar todas as certas, e só elas.</p><h2>Resposta escrita</h2><p>Quem joga digita a resposta. Maiúsculas, acentos e espaços no começo ou no fim não importam. O resto precisa ser igual.</p><h2>Respostas com número</h2><p>Escreva só o número (ex.: 24). Quem responder verá o teclado de números. Vírgula e ponto valem igual, e zeros à esquerda não contam.</p><h2>Gerar perguntas com IA</h2><p>Toque em Gerar perguntas com IA, escreva o tema, escolha quantas perguntas e quais tipos. O título e as perguntas que estavam no editor são substituídos. Em Gerar com revisão, a IA pode errar, então revise tudo antes de publicar. Em Gerar às cegas, o quiz é publicado direto e você só pode editar depois de responder. Apagar é sempre possível. Os quizzes feitos com IA mostram um rótulo.</p><h2>Guardar e publicar</h2><p>Guardar e ir para a próxima salva a pergunta. Quando terminar, toque em Publicar quiz ou Salvar mudanças.</p><h2>Rascunho</h2><p>O que você digita fica salvo neste celular. Os amigos só veem depois de publicar ou salvar. Ao editar, Descartar mudanças volta ao quiz publicado.</p>'}}
 };
 function help(topic,returnFn){
@@ -357,7 +357,6 @@ function join(id,sound){
     store.set("sala.inRoom",true);
     if(!store.get("sala.name"))store.set("sala.name",p.name);
     store.set("sala.last",id);remember(id,me);
-    lastVisitInit=false;
     var wanted=(/sala=([a-z0-9]+)/.exec(location.hash)||[])[1]===id&&linkedQuiz();
     var other=nameKey(me.name)!==typed?"Você já está nesta sala como "+me.name+". Para trocar de nome, saia da sala de vez.":"";
     return token().then(function(){
@@ -377,7 +376,7 @@ function openLinked(quizId,note){
     return lobby().then(function(){say(note?note+" "+msg:msg,q?"":"warn")});
   });
 }
-var host="",live=false,stamp="",names=null,quizzes=[],results=[],lastVisitRef=null,lastVisitInit=false;
+var host="",live=false,stamp="",names=null,quizzes=[],results=[];
 function del(p){return api(p,{method:"DELETE"})}
 function bump(){return api(room,{method:"PATCH",body:JSON.stringify({fields:{v:{stringValue:newId()}}})},"?updateMask.fieldPaths=v&currentDocument.exists=true")}
 function twice(b,text){
@@ -420,7 +419,7 @@ function isLocked(q){return q.k===me.key&&q.ai==="blind"&&!results.some(function
 function aiTag(q){return q.ai?'<span class="tag">'+(q.ai==="blind"?"Gerado por IA às cegas":"Gerado por IA")+"</span>":""}
 var STATUS_TAGS={pending:"Pendente",done:'<span aria-hidden="true">✓ </span>Respondido',mine:"Seu quiz"};
 function cardButton(action,id,text,name,primary){return'<button type="button"'+(primary?' class="primary"':"")+" data-"+action+'="'+id+'" aria-label="'+text+" "+name+'">'+text+"</button>"}
-function quizCard(q,people,isNew){
+function quizCard(q,people){
   var t=esc(q.title),mine=q.k===me.key,done=results.filter(function(r){return r.quiz===q.id&&r.k===me.key})[0],locked=isLocked(q),
     status=locked?"pending":mine?"mine":done?"done":"pending",note="",lead="",acts="";
   if(!mine&&me.key===host)acts+=cardButton("del",q.id,"Apagar",t);
@@ -429,8 +428,7 @@ function quizCard(q,people,isNew){
   else if(done)note="<p>Você já respondeu: "+esc(done.s)+" de "+esc(done.t)+".</p>";
   else lead=cardButton("play",q.id,"Responder",t,true);
   acts+=cardButton("link",q.id,"Compartilhar",t);
-  var novo=isNew?'<span class="tag tag-new">Novo</span>':"";
-  return'<div class="card card-'+status+'"><h3>'+t+'</h3><div class="card-tags"><span class="tag tag-'+status+'">'+STATUS_TAGS[status]+"</span>"+aiTag(q)+novo+"</div><p>Feito por "+(mine?"você":esc(q.name))+".</p><p>"+who(q,people)+"</p>"+note+'<div class="card-footer">'+lead+'<div class="card-actions">'+acts+"</div></div></div>"
+  return'<div class="card card-'+status+'"><h3>'+t+'</h3><div class="card-tags"><span class="tag tag-'+status+'">'+STATUS_TAGS[status]+"</span>"+aiTag(q)+"</div><p>Feito por "+(mine?"você":esc(q.name))+".</p><p>"+who(q,people)+"</p>"+note+'<div class="card-footer">'+lead+'<div class="card-actions">'+acts+"</div></div></div>"
 }
 function quizClick(e,refresh,fromGrid){
   var b=e.target.closest("button");if(!b||busy)return;
@@ -454,29 +452,20 @@ function quizGrid(){
     if($("gridQuizzes"))$("gridQuizzes").onclick=function(e){quizClick(e,quizGrid,true)};
   });
 }
-function buildSection(title,list,people,isNew){
+function buildSection(title,list,people){
   return '<section class="netflix-section"><h3 class="section-title">'+title+' ('+list.length+')</h3><div class="carousel">'+
-    list.map(function(q){return quizCard(q,people,isNew)}).join("")+
+    list.map(function(q){return quizCard(q,people)}).join("")+
     '</div></section>';
 }
 function buildSections(people){
-  var referenceTime=lastVisitRef?new Date(lastVisitRef):new Date(Date.now()-7*24*60*60*1000);
   var popular=quizzes.filter(function(q){return total(q)>0}).sort(function(a,b){return total(b)-total(a)}).slice(0,5);
-  var novos=quizzes.filter(function(q){
-    if(!q.criadoEm)return false;
-    var created=new Date(q.criadoEm);
-    if(isNaN(created.getTime())||created<=referenceTime)return false;
-    if(q.k===me.key&&!isLocked(q))return false;
-    return !results.some(function(r){return r.quiz===q.id&&r.k===me.key});
-  }).sort(function(a,b){return new Date(b.criadoEm)-new Date(a.criadoEm)});
   var pending=quizzes.filter(function(q){
     if(q.k===me.key&&!isLocked(q))return false;
     return !results.some(function(r){return r.quiz===q.id&&r.k===me.key});
   }).sort(function(a,b){return total(b)-total(a)});
   var html="";
-  if(popular.length)html+=buildSection("Mais populares",popular,people,false);
-  if(novos.length)html+=buildSection("Novos",novos,people,true);
-  if(pending.length)html+=buildSection("Pendentes",pending,people,false);
+  if(popular.length)html+=buildSection("Mais populares",popular,people);
+  if(pending.length)html+=buildSection("Pendentes",pending,people);
   return html;
 }
 function paint(people){
@@ -604,12 +593,6 @@ function lobby(){
   return load().then(function(people){
     if(my!==seq)return;
     scr="lobby";
-    var visitKey="sala.visited."+room+"."+me.key;
-    if(!lastVisitInit){
-      lastVisitRef=store.get(visitKey)||null;
-      store.set(visitKey,Date.now());
-      lastVisitInit=true;
-    }
     show("Sala de amigos",'<p>Você entrou como <strong>'+esc(me.name)+"</strong>."+"</p>"+
       '<p id="hint"></p><div id="quizzes"></div><button type="button" id="make">Criar um quiz</button><button type="button" id="share">Convidar amigos</button><div id="score"></div><div id="people"></div>'+
       '<button type="button" id="how">Ajuda desta tela</button><button type="button" id="exit">Voltar ao início</button><button type="button" id="leave">Sair da sala de vez</button>'+
@@ -722,7 +705,7 @@ function editor(quiz){
       if(d.q.length<MIN)return say("Faça pelo menos "+perguntas(MIN)+". Você tem "+d.q.length+".","warn");
       if(!d.title.trim())return invalid("title","Dê um nome ao quiz.");
       if(JSON.stringify(d.q).length>100000)return say("Quiz grande demais. Apague algumas perguntas.","warn");
-      var payload={k:me.key,name:me.name,title:d.title.trim(),q:JSON.stringify(d.q),ai:d.ai||(quiz&&quiz.ai)||"",criadoEm:(quiz&&quiz.criadoEm)||new Date().toISOString()};
+      var payload={k:me.key,name:me.name,title:d.title.trim(),q:JSON.stringify(d.q),ai:d.ai||(quiz&&quiz.ai)||""};
       run(write(room+"/quizzes/"+(quiz?quiz.id:newId()),payload,!quiz).then(function(){store.set(slot,null);return bump()}).then(function(){
         return popTo(function(){return lobby().then(function(){play("publish")})},"lobby")}));
     },"none");
@@ -789,7 +772,7 @@ function editor(quiz){
       var job=request(1)
         .then(function(c){
           clearTimeout(timer);if(!active)return;
-          if(blind)return write(room+"/quizzes/"+newId(),{k:me.key,name:me.name,title:c.title,q:JSON.stringify(c.q),ai:"blind",criadoEm:new Date().toISOString()},true).then(bump).then(function(){
+          if(blind)return write(room+"/quizzes/"+newId(),{k:me.key,name:me.name,title:c.title,q:JSON.stringify(c.q),ai:"blind"},true).then(bump).then(function(){
             teardown=null;
             return popTo(function(){return lobby().then(function(){say("Quiz publicado às cegas com "+perguntas(c.q.length)+". Responda para liberar a edição.","good","publish")})},"lobby")});
           store.set(slot,{title:c.title,q:c.q,wip:wipOf(c.q[0],0),ai:"review"});
